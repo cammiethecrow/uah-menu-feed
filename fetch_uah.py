@@ -6,7 +6,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pypdf import PdfReader
 
-BASE = "https://" + "https://sodexomyway.com"
+BASE = "https://uah.sodexomyway.com/en-us/locations/"
 
 PDF_LOCATIONS = {
     "The Den": BASE + "the-den",

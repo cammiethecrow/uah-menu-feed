@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-24T18:46:07.565511+00:00",
+  "updated_at": "2026-12-24T18:50:20.890475+00:00",
   "source": "fallback",
   "debug": {
-    "Charger Café": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "The Den": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Mein Bowl": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Burrito Bowl": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Chick-fil-A": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Papa John's": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Dunkin' Donuts": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Blue's Brews": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Charger Brew": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
-    "Beast Mode Food Truck": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)"
+    "Charger Café": "HTTP 200, matched 0",
+    "The Den": "HTTP 200, matched 0",
+    "Mein Bowl": "HTTP 200, matched 0",
+    "Burrito Bowl": "HTTP 200, matched 0",
+    "Chick-fil-A": "HTTP 200, matched 0",
+    "Papa John's": "error: HTTPError (HTTP Error 404: Not Found)",
+    "Dunkin' Donuts": "HTTP 200, matched 0",
+    "Blue's Brews": "HTTP 200, matched 0",
+    "Charger Brew": "HTTP 200, matched 0",
+    "Beast Mode Food Truck": "HTTP 200, matched 0"
   },
   "items": [
     {

@@ -6,7 +6,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pypdf import PdfReader
 
-BASE = "https://sodexomyway.com"
+BASE = "https://" + "https://sodexomyway.com"
 
 PDF_LOCATIONS = {
     "The Den": BASE + "the-den",
@@ -29,12 +29,12 @@ STATIC_CAMPUS_ITEMS = {
         "Grilled Nuggets (12 ct) with Zesty Buffalo or Garden Herb Ranch",
     ],
     "Dunkin' Donuts": [
-        "Unsweetened iced coffee or cold brew with flavor swirl (skip egg sandwiches)",
-        "Iced green or black tea paired with a dorm protein staple",
+        "Iced Caramel Swirl Latte (extra caramel drizzle, half swirl pumps + sugar-free vanilla if you want less spike, milk base for protein)",
+        "Frozen or Iced Butter Pecan / Caramel Craze-style coffee with caramel drizzle (pair with a savory protein bite)",
     ],
     "Charger Brew": [
-        "Starbucks Iced Shaken Espresso or Cold Brew (light syrup, skip egg bites)",
-        "Starbucks Turkey & Provolone or Tomato & Mozzarella on Focaccia (verify egg-free label)",
+        "Starbucks Iced Caramel Macchiato upside down (extra caramel drizzle, 2 pumps caramel + 2 pumps toffee nut or vanilla, 2% milk)",
+        "Starbucks Iced White Mocha with caramel drizzle and light ice (rich dessert-style, pair with savory protein)",
     ],
     "Papa John's": [
         "Pepperoni or cheese slice paired with chicken poppers",
@@ -176,4 +176,3 @@ payload = {
 
 with open("today-menu.json", "w", encoding="utf-8") as f:
     json.dump(payload, f, indent=2, ensure_ascii=False)
-

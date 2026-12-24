@@ -4,7 +4,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 SODEXO_PAGES = {
-    "Charger Café": "https://sodexomyway.com",
+    "Charger Café": "https://uah.sodexomyway.com/en-us/locations/charger-cafe",
     "The Den": "https://sodexomyway.com",
     "Mein Bowl": "https://sodexomyway.com",
     "Burrito Bowl": "https://sodexomyway.com",
@@ -27,33 +27,54 @@ FALLBACK_STAPLES = [
 
 SKIP_WORDS = (
     "egg", "omelet", "frittata", "quiche", "cookie", "privacy", "copyright",
-    "sign in", "hours of operation", "accessibility", "allergen", "menu",
+    "sign in", "hours of operation", "accessibility", "allergen", "sodexo",
+    "my way", "nutrition", "javascript", "campus dining",
 )
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+}
+
+def fetch_text(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.status, resp.read().decode("utf-8", errors="ignore")
+
 items = []
+debug = {}
+
 for location, url in SODEXO_PAGES.items():
     found = set()
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
-        for match in re.findall(r'"(?:formalName|menuItemName|name)"\s*:\s*"([^"]{4,80})"', html):
-            clean = " ".join(match.split())
+        status, html = fetch_text(url)
+        candidates = re.findall(
+            r'"(?:formalName|menuItemName|displayName|title|name)"\s*:\s*"([^"\\]{4,80})"',
+            html,
+        )
+        for raw in candidates:
+            clean = " ".join(raw.split())
             low = clean.lower()
             if any(w in low for w in SKIP_WORDS) or clean in found:
+                continue
+            if not re.search(r"[a-zA-Z]{3,}", clean):
                 continue
             found.add(clean)
             items.append({"location": location, "item": clean})
             if len(found) >= 20:
                 break
-    except Exception:
-        pass
+        debug[location] = f"HTTP {status}, matched {len(found)}"
+    except Exception as exc:
+        debug[location] = f"error: {type(exc).__name__} ({exc})"
 
+source = "live" if items else "fallback"
 if not items:
     items = FALLBACK_STAPLES
 
 payload = {
     "updated_at": datetime.now(timezone.utc).isoformat(),
-    "source": "live" if items is not FALLBACK_STAPLES else "fallback",
+    "source": source,
+    "debug": debug,
     "items": items,
 }
 

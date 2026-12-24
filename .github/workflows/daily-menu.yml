@@ -1,0 +1,24 @@
+name: Daily UAH Menu Sync
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-menu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python fetch_uah.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add today-menu.json
+          git diff --cached --quiet || git commit -m "Update daily UAH menu"
+          git push

@@ -1,42 +1,166 @@
 {
-  "updated_at": "2026-12-24T18:50:20.890475+00:00",
-  "source": "fallback",
+  "updated_at": "2026-12-24T19:22:43.969954+00:00",
+  "source": "live",
   "debug": {
-    "Charger Café": "HTTP 200, matched 0",
-    "The Den": "HTTP 200, matched 0",
-    "Mein Bowl": "HTTP 200, matched 0",
-    "Burrito Bowl": "HTTP 200, matched 0",
-    "Chick-fil-A": "HTTP 200, matched 0",
+    "Charger Café": "pdfs=0, matched=0",
+    "The Den": "pdfs=1, matched=35",
+    "Mein Bowl": "pdfs=1, matched=2",
+    "Burrito Bowl": "pdfs=0, matched=0",
+    "Chick-fil-A": "pdfs=0, matched=0",
     "Papa John's": "error: HTTPError (HTTP Error 404: Not Found)",
-    "Dunkin' Donuts": "HTTP 200, matched 0",
-    "Blue's Brews": "HTTP 200, matched 0",
-    "Charger Brew": "HTTP 200, matched 0",
-    "Beast Mode Food Truck": "HTTP 200, matched 0"
+    "Dunkin' Donuts": "pdfs=0, matched=0",
+    "Blue's Brews": "pdfs=0, matched=0",
+    "Charger Brew": "pdfs=0, matched=0",
+    "Beast Mode Food Truck": "pdfs=0, matched=0"
   },
   "items": [
     {
       "location": "The Den",
-      "item": "Cheeseburger (no egg, light sauce or Thousand Island on the side), small fries, and diet soda"
+      "item": "Chipotle Breakfast Burrito 16 oz 1100 77 690 1 27 575 2110 57 3 43 5"
     },
     {
-      "location": "Burrito Bowl",
-      "item": "Seasoned beef or chicken bowl with cheese, black beans, salsa, and crunchy lettuce"
+      "location": "The Den",
+      "item": "French Toast Slam® 15 oz 1020 70 620 0 21 875 1880 55 3 43 12"
     },
     {
-      "location": "Charger Café",
-      "item": "Burger patty with melted cheese plus crisp cucumbers and Thousand Island dressing"
+      "location": "The Den",
+      "item": "Original Grand Slam® 17 oz 1050 52 460 0 17 590 2450 109 3 36 42"
+    },
+    {
+      "location": "The Den",
+      "item": "Slam Melt 9 oz 650 41 370 0.5 14 310 1800 37 1 31 8"
+    },
+    {
+      "location": "The Den",
+      "item": "Bacon Avocado Club Burger 14 oz 960 60 540 2 21 150 1100 54 8 53 11"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 11 oz 620 34 310 1.5 14 130 990 38 2 40 8"
+    },
+    {
+      "location": "The Den",
+      "item": "Beyond Burger 12 oz 760 51 450 0 14 30 1520 48 7 32 7"
+    },
+    {
+      "location": "The Den",
+      "item": "Breakfast Scramble Burger 13 oz 1120 80 720 2 26 400 1840 47 2 51 7"
+    },
+    {
+      "location": "The Den",
+      "item": "Chipotle Bacon Cheeseburger 12 oz 1240 83 750 2 26 165 1650 77 4 47 26"
+    },
+    {
+      "location": "The Den",
+      "item": "Den Burger (add cheese choice) 10 oz 520 26 230 1.5 11 110 640 37 2 33 7"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 11 oz 630 34 300 2 15 145 660 37 2 42 7"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 8 oz 410 18 160 1 8 70 560 37 2 24 7"
+    },
+    {
+      "location": "The Den",
+      "item": "Moons Over My Hammy® Burger 17 oz 1140 73 650 2 29 750 2100 54 2 67 11"
+    },
+    {
+      "location": "The Den",
+      "item": "Cajun Chicken Wrap 13 oz 1040 66 590 0.5 15 85 1470 75 5 39 4"
+    },
+    {
+      "location": "The Den",
+      "item": "Cali Chicken Sandwich 14 oz 770 45 400 0 8 80 1250 53 8 43 10"
+    },
+    {
+      "location": "The Den",
+      "item": "Chick-N-Bacon Brioche Melt 8 oz 810 49 440 0.5 12 90 1890 58 2 37 12"
+    },
+    {
+      "location": "The Den",
+      "item": "Fried Cheese Melt 9 oz 660 36 320 1 16 70 2320 61 2 27 10"
+    },
+    {
+      "location": "The Den",
+      "item": "Guacamole Chicken Burrito 16 oz 960 59 530 1 21 135 1750 57 6 48 5"
+    },
+    {
+      "location": "The Den",
+      "item": "Turkey BLT Sandwich 10 oz 740 44 390 0 10 80 1830 51 5 37 11"
+    },
+    {
+      "location": "The Den",
+      "item": "Honey Mustard Dressing 13 oz 730 48 430 0 8 95 2150 43 4 37 12"
+    },
+    {
+      "location": "The Den",
+      "item": "dressing (add dressing choice) 10 oz X 170 11 100 0 1.5 0 125 16 8 4 6"
+    },
+    {
+      "location": "The Den",
+      "item": "with Ranch Dressing 14 oz 760 61 550 0 12 90 1240 24 6 34 5"
+    },
+    {
+      "location": "The Den",
+      "item": "French Fries 4 oz X 340 18 170 0 3.5 0 200 40 4 4 0"
+    },
+    {
+      "location": "The Den",
+      "item": "Onion Rings with Creamy BBQ Sauce 6 oz 620 47 430 0 8 15 1030 44 3 5 14"
+    },
+    {
+      "location": "The Den",
+      "item": "Sweet Potato Fries 4 oz X 360 16 140 0 2.5 0 380 51 7 3 19"
+    },
+    {
+      "location": "The Den",
+      "item": "Balsamic Vinaigrette, Low-Fat 1.5 oz X 60 2 20 0 0 0 250 11 0 0 11"
+    },
+    {
+      "location": "The Den",
+      "item": "BBQ Sauce 1.5 oz X 110 0 0 0 0 0 470 30 1 0 28"
+    },
+    {
+      "location": "The Den",
+      "item": "Buffalo Sauce 1.5 oz X 110 12 110 0 2 0 1010 1 0 0 0"
+    },
+    {
+      "location": "The Den",
+      "item": "Chipotle Sauce 1.5 oz X 240 27 240 0 4.5 15 190 3 0 0 0"
+    },
+    {
+      "location": "The Den",
+      "item": "Creamy BBQ Sauce 1.5 oz X 220 21 190 0 3.5 15 310 9 0 0 8"
+    },
+    {
+      "location": "The Den",
+      "item": "Go Green (add diced avocado) 1 oz X 60 5 50 0 1 0 0 3 3 1 0"
+    },
+    {
+      "location": "The Den",
+      "item": "Honey Mustard Sauce 1.5 oz X 190 15 140 0 2.5 15 200 12 0 1 7"
+    },
+    {
+      "location": "The Den",
+      "item": "Ranch Dressing 1.5 oz X 200 21 190 0 4 10 290 1 0 0 0"
+    },
+    {
+      "location": "The Den",
+      "item": "Pancake Syrup 1.5 oz X 110 0 0 0 0 0 40 29 0 0 21"
+    },
+    {
+      "location": "The Den",
+      "item": "Pig Out (2 slices of bacon) 2 sl X 100 8 70 0 2 20 350 1 0 7 1"
     },
     {
       "location": "Mein Bowl",
-      "item": "Savory teriyaki or bourbon chicken over half rice (skip egg fried rice)"
+      "item": "1 Stir Fry (8 oz)"
     },
     {
-      "location": "Chick-fil-A",
-      "item": "Spicy or regular chicken sandwich (or nuggets) with diet soda"
-    },
-    {
-      "location": "Papa John's",
-      "item": "Pepperoni or cheese slice paired with chicken poppers"
+      "location": "Mein Bowl",
+      "item": "1 Stir Fry (4 oz)"
     }
   ]
 }

@@ -3,17 +3,19 @@ import re
 import urllib.request
 from datetime import datetime, timezone
 
+BASE = "https://uah.sodexomyway.com/en-us/locations/"
+
 SODEXO_PAGES = {
-    "Charger Café": "https://sodexomyway.com",
-    "The Den": "https://sodexomyway.com",
-    "Mein Bowl": "https://sodexomyway.com",
-    "Burrito Bowl": "https://sodexomyway.com",
-    "Chick-fil-A": "https://sodexomyway.com",
-    "Papa John's": "https://sodexomyway.com",
-    "Dunkin' Donuts": "https://sodexomyway.com",
-    "Blue's Brews": "https://sodexomyway.com",
-    "Charger Brew": "https://sodexomyway.com",
-    "Beast Mode Food Truck": "https://sodexomyway.com",
+    "Charger Café": BASE + "charger-cafe",
+    "The Den": BASE + "the-den",
+    "Mein Bowl": BASE + "mein-bowl",
+    "Burrito Bowl": BASE + "burrito-bowl",
+    "Chick-fil-A": BASE + "chick-fil-a",
+    "Papa John's": BASE + "papa-john%27s",
+    "Dunkin' Donuts": BASE + "dunkin-donuts",
+    "Blue's Brews": BASE + "blues-brews",
+    "Charger Brew": BASE + "charger-brew",
+    "Beast Mode Food Truck": BASE + "beast-mode-food-truck",
 }
 
 FALLBACK_STAPLES = [

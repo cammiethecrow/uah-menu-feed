@@ -7,32 +7,27 @@ SODEXO_PAGES = {
     "Charger Café": "https://sodexomyway.com",
     "The Den": "https://sodexomyway.com",
     "Mein Bowl": "https://sodexomyway.com",
-    "Dunkin' Donuts": "https://sodexomyway.com",
     "Burrito Bowl": "https://sodexomyway.com",
     "Chick-fil-A": "https://sodexomyway.com",
     "Papa John's": "https://sodexomyway.com",
+    "Dunkin'": "https://sodexomyway.com",
     "Blue's Brews": "https://sodexomyway.com",
     "Charger Brew": "https://sodexomyway.com",
     "Beast Mode Food Truck": "https://sodexomyway.com",
 }
 
 FALLBACK_STAPLES = [
-    {"location": "Charger Café", "item": "Grilled chicken breast with steamed broccoli and side salad (skip egg items)"},
-    {"location": "The Den", "item": "Grilled chicken breast side with steamed broccoli or seasonal veggies"},
-    {"location": "Mein Bowl", "item": "Grilled chicken bowl with seasonal vegetables and light sauce (skip fried rice)"},
-    {"location": "Burrito Bowl", "item": "Grilled chicken bowl with black beans, fajita veggies, lettuce, and salsa"},
-    {"location": "Chick-fil-A", "item": "Grilled nuggets or Market Salad with grilled chicken (skip egg)"},
-    {"location": "Papa John's", "item": "Grilled chicken poppers or side salad with grilled chicken"},
-    {"location": "Blue's Brews", "item": "Simply to Go chicken wrap or edamame/veggie sushi box (check label for egg)"},
-    {"location": "Charger Brew", "item": "Simply to Go protein box or chicken salad cup (verify egg-free label)"},
-    {"location": "Dunkin' Donuts", "item": "Unsweetened iced coffee or tea paired with a dorm protein staple (skip egg sandwiches)"},
-    {"location": "Beast Mode Food Truck", "item": "Unbreaded grilled protein or veggie side from daily board (verify egg-free)"},
+    {"location": "The Den", "item": "Cheeseburger (no egg, light sauce or Thousand Island on the side), small fries, and diet soda"},
+    {"location": "Burrito Bowl", "item": "Seasoned beef or chicken bowl with cheese, black beans, salsa, and crunchy lettuce"},
+    {"location": "Charger Café", "item": "Burger patty with melted cheese plus crisp cucumbers and Thousand Island dressing"},
+    {"location": "Mein Bowl", "item": "Savory teriyaki or bourbon chicken over half rice (skip egg fried rice)"},
+    {"location": "Chick-fil-A", "item": "Spicy or regular chicken sandwich (or nuggets) with diet soda"},
+    {"location": "Papa John's", "item": "Pepperoni or cheese slice paired with chicken poppers"},
 ]
 
-KEYWORDS = (
-    "chicken", "turkey", "tuna", "salmon", "beef", "steak", "pork", "shrimp",
-    "tofu", "edamame", "bean", "lentil", "chickpea", "hummus", "broccoli",
-    "spinach", "salad", "veggie", "vegetable", "yogurt", "cottage", "sushi",
+SKIP_WORDS = (
+    "egg", "omelet", "frittata", "quiche", "cookie", "privacy", "copyright",
+    "sign in", "hours of operation", "accessibility", "allergen", "menu",
 )
 
 items = []
@@ -41,33 +36,26 @@ for location, url in SODEXO_PAGES.items():
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
-        text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
-        text = re.sub(r"<[^>]+>", "\n", text)
-        for raw in text.splitlines():
-            line = " ".join(raw.split())
-            if not (4 <= len(line) <= 95):
+        for match in re.findall(r'"(?:formalName|menuItemName|name)"\s*:\s*"([^"]{4,80})"', html):
+            clean = " ".join(match.split())
+            low = clean.lower()
+            if any(w in low for w in SKIP_WORDS) or clean in found:
                 continue
-            low = line.lower()
-            if "egg" in low or line in found:
-                continue
-            if any(k in low for k in KEYWORDS):
-                found.add(line)
-                items.append({"location": location, "item": line})
+            found.add(clean)
+            items.append({"location": location, "item": clean})
             if len(found) >= 20:
                 break
     except Exception:
         pass
 
-    if not found:
-        for staple in FALLBACK_STAPLES:
-            if staple["location"] == location:
-                items.append(staple)
+if not items:
+    items = FALLBACK_STAPLES
 
 payload = {
     "updated_at": datetime.now(timezone.utc).isoformat(),
-    "locations_checked": list(SODEXO_PAGES.keys()),
+    "source": "live" if items is not FALLBACK_STAPLES else "fallback",
     "items": items,
 }
 
 with open("today-menu.json", "w", encoding="utf-8") as f:
-    json.dump(payload, f, indent=2)
+    json.dump(payload, f, indent=2, ensure_ascii=False)

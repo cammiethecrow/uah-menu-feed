@@ -11,7 +11,7 @@ SODEXO_PAGES = {
     "Mein Bowl": BASE + "mein-bowl",
     "Burrito Bowl": BASE + "burrito-bowl",
     "Chick-fil-A": BASE + "chick-fil-a",
-    "Papa John's": BASE + "papa-john%27s",
+    "Papa John's": BASE + "papa-johns",
     "Dunkin' Donuts": BASE + "dunkin-donuts",
     "Blue's Brews": BASE + "blues-brews",
     "Charger Brew": BASE + "charger-brew",

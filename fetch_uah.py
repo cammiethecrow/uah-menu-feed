@@ -6,18 +6,18 @@ import urllib.request
 from datetime import datetime, timezone
 from pypdf import PdfReader
 
-BASE = "https://uah.sodexomyway.com/en-us/locations/"
-
-PDF_LOCATIONS = {
-    "The Den": BASE + "the-den",
-    "Mein Bowl": BASE + "mein-bowl",
-}
-
-CHARGER_CAFE_PAGE = BASE + "charger-cafe"
+BASE = "".join(["https://", "uah.", "sodexomyway.com", "/en-us/locations/"])
+MEIN_BOWL_PAGE = BASE + "mein-bowl"
 
 STATIC_CAMPUS_ITEMS = {
     "Charger Café": [
         "Burger patty with melted cheese plus crisp cucumbers and Thousand Island dressing",
+    ],
+    "The Den": [
+        "Den Burger with cheese (no egg, Thousand Island on the side), small fries, and diet soda",
+        "Double Den Burger with cheese (wrapped in lettuce or half bun) and diet soda",
+        "Cali Chicken Sandwich (no egg) with side salad or small fries",
+        "Bacon Cheeseburger (no egg) with crisp side salad",
     ],
     "Burrito Bowl": [
         "Seasoned beef or chicken bowl with cheese, black beans, salsa, and crunchy lettuce",
@@ -45,13 +45,10 @@ STATIC_CAMPUS_ITEMS = {
     "Beast Mode Food Truck": [
         "Daily board grilled or seasoned meat option with crunchy veggie side (verify egg-free)",
     ],
-    "The Den": [
-        "Cheeseburger (no egg, Thousand Island on the side), small fries, and diet soda",
-    ],
     "Mein Bowl": [
-        "Beef and Broccoli (8 oz) — 360 cal, 18g carbs, 25g protein, 21g fat, 1750mg sodium, 2g fiber",
-        "Black Pepper Beef (8 oz) — 360 cal, 20g carbs, 24g protein, 20g fat, 1860mg sodium, 2g fiber",
-        "5 Spice Teriyaki Chicken Salad Bowl (1 Bowl) — 350 cal, 36g carbs, 23g protein, 14g fat, 1090mg sodium, 8g fiber",
+        "Beef and Broccoli",
+        "Black Pepper Beef",
+        "5 Spice Teriyaki Chicken Salad Bowl",
     ],
 }
 
@@ -61,13 +58,38 @@ HEADERS = {
 
 ROW_RE = re.compile(
     r"^(?P<head>.+?)\s+"
-    r"(?P<cal>\d+(?:\.\d+)?)\s+"
-    r"(?P<carbs>\d+(?:\.\d+)?)\s+"
-    r"(?P<prot>\d+(?:\.\d+)?)\s+"
-    r"(?P<fat>\d+(?:\.\d+)?)\s+"
-    r"(?P<sat>\d+(?:\.\d+)?)\s+"
-    r"(?P<sod>\d+(?:\.\d+)?)\s+"
-    r"(?P<fib>\d+(?:\.\d+)?)$"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?\s+"
+    r"\d+(?:\.\d+)?$"
+)
+
+PORTION_RE = re.compile(
+    r"\s+(?:\d+(?:/\d+)?\s*(?:oz|fl\s*oz|cup|cups|bowl|ladle|portion|pc|pcs|sl|slice|slices|pot\s*stickers?)\b.*)$",
+    flags=re.I,
+)
+
+SKIP_WORDS = (
+    "egg",
+    "nutrition information",
+    "sauce",
+    "ladle",
+    "dressing",
+    "vinaigrette",
+    "syrup",
+    "salsa",
+    "sour cream",
+    "fried shallots",
+    "ginger onion mix",
+    "add cheese",
+    "american cheese",
+    "pepper jack",
+    "swiss cheese",
+    "extra cheese",
+    "customer's choice",
 )
 
 def fetch_bytes(url):
@@ -78,94 +100,42 @@ def fetch_bytes(url):
 items = []
 debug = {}
 
-for location, url in PDF_LOCATIONS.items():
-    loc_items = []
-    seen = set()
-    try:
-        html = fetch_bytes(url).decode("utf-8", errors="ignore")
-        pdf_hrefs = re.findall(r'href=["\']([^"\']+\.pdf[^"\']*)["\']', html, flags=re.I)
-        seen_pdfs = []
-        for href in pdf_hrefs:
-            full = urllib.parse.urljoin(url, href)
-            if full not in seen_pdfs:
-                seen_pdfs.append(full)
-
-        for pdf_url in seen_pdfs[:2]:
-            reader = PdfReader(io.BytesIO(fetch_bytes(pdf_url)))
-            for page in reader.pages:
-                text = page.extract_text(extraction_mode="layout") or ""
-                for raw in text.splitlines():
-                    line = " ".join(raw.split())
-                    low = line.lower()
-                    if len(line) < 10 or "egg" in low or "nutrition information" in low:
-                        continue
-                    match = ROW_RE.match(line)
-                    if not match:
-                        continue
-                    head = match.group("head").strip()
-                    if head in seen:
-                        continue
-                    seen.add(head)
-                    formatted = (
-                        f"{head} — {match.group('cal')} cal, "
-                        f"{match.group('carbs')}g carbs, "
-                        f"{match.group('prot')}g protein, "
-                        f"{match.group('fat')}g fat, "
-                        f"{match.group('sod')}mg sodium, "
-                        f"{match.group('fib')}g fiber"
-                    )
-                    loc_items.append({"location": location, "item": formatted})
-                    if len(loc_items) >= 25:
-                        break
-                if len(loc_items) >= 25:
-                    break
-
-        debug[location] = f"pdf_rows={len(loc_items)}"
-    except Exception as exc:
-        debug[location] = f"pdf_error: {type(exc).__name__}"
-
-    if not loc_items:
-        loc_items = [{"location": location, "item": x} for x in STATIC_CAMPUS_ITEMS[location]]
-    items.extend(loc_items)
-
-cafe_items = []
+mein_items = []
+seen = set()
 try:
-    cafe_html = fetch_bytes(CHARGER_CAFE_PAGE).decode("utf-8", errors="ignore")
-    menu_links = re.findall(
-        r'href=["\']([^"\']*(?:menu|dining|sodexo)[^"\']*)["\']',
-        cafe_html,
-        flags=re.I,
-    )
-    for href in menu_links[:2]:
-        target = urllib.parse.urljoin(CHARGER_CAFE_PAGE, href)
-        if target == CHARGER_CAFE_PAGE:
-            continue
-        menu_html = fetch_bytes(target).decode("utf-8", errors="ignore")
-        for dish in re.findall(r'"(?:formalName|menuItemName)"\s*:\s*"([^"\\]{4,80})"', menu_html):
-            clean = " ".join(dish.split())
-            if "egg" not in clean.lower():
-                cafe_items.append({"location": "Charger Café", "item": clean})
-            if len(cafe_items) >= 20:
-                break
-    debug["Charger Café"] = f"linked_rows={len(cafe_items)}"
+    html = fetch_bytes(MEIN_BOWL_PAGE).decode("utf-8", errors="ignore")
+    pdf_hrefs = re.findall(r'href=["\']([^"\']+\.pdf[^"\']*)["\']', html, flags=re.I)
+    if pdf_hrefs:
+        pdf_url = urllib.parse.urljoin(MEIN_BOWL_PAGE, pdf_hrefs[0])
+        reader = PdfReader(io.BytesIO(fetch_bytes(pdf_url)))
+        for page in reader.pages:
+            text = page.extract_text(extraction_mode="layout") or ""
+            for raw in text.splitlines():
+                line = " ".join(raw.split())
+                low = line.lower()
+                if len(line) < 10 or any(w in low for w in SKIP_WORDS):
+                    continue
+                match = ROW_RE.match(line)
+                if not match:
+                    continue
+                name = PORTION_RE.sub("", match.group("head")).strip(" -–—")
+                if not name or name in seen:
+                    continue
+                seen.add(name)
+                mein_items.append({"location": "Mein Bowl", "item": name})
+    debug["Mein Bowl"] = f"pdf_rows={len(mein_items)}"
 except Exception as exc:
-    debug["Charger Café"] = f"link_error: {type(exc).__name__}"
+    debug["Mein Bowl"] = f"fallback ({type(exc).__name__})"
 
-if not cafe_items:
-    cafe_items = [{"location": "Charger Café", "item": x} for x in STATIC_CAMPUS_ITEMS["Charger Café"]]
-items.extend(cafe_items)
+if not mein_items:
+    mein_items = [{"location": "Mein Bowl", "item": x} for x in STATIC_CAMPUS_ITEMS["Mein Bowl"]]
+items.extend(mein_items)
 
-for loc in (
-    "Burrito Bowl",
-    "Chick-fil-A",
-    "Dunkin' Donuts",
-    "Charger Brew",
-    "Papa John's",
-    "Blue's Brews",
-    "Beast Mode Food Truck",
-):
+for loc, entries in STATIC_CAMPUS_ITEMS.items():
+    if loc == "Mein Bowl":
+        continue
     debug[loc] = "curated_menu"
-    for entry in STATIC_CAMPUS_ITEMS[loc]:
+    for entry in entries:
         items.append({"location": loc, "item": entry})
 
 payload = {

@@ -4,13 +4,13 @@ import urllib.request
 from datetime import datetime, timezone
 
 SODEXO_PAGES = {
-    "Charger Café": "https://uah.sodexomyway.com/en-us/locations/charger-cafe",
+    "Charger Café": "https://sodexomyway.com",
     "The Den": "https://sodexomyway.com",
     "Mein Bowl": "https://sodexomyway.com",
     "Burrito Bowl": "https://sodexomyway.com",
     "Chick-fil-A": "https://sodexomyway.com",
     "Papa John's": "https://sodexomyway.com",
-    "Dunkin'": "https://sodexomyway.com",
+    "Dunkin' Donuts": "https://sodexomyway.com",
     "Blue's Brews": "https://sodexomyway.com",
     "Charger Brew": "https://sodexomyway.com",
     "Beast Mode Food Truck": "https://sodexomyway.com",
@@ -28,7 +28,9 @@ FALLBACK_STAPLES = [
 SKIP_WORDS = (
     "egg", "omelet", "frittata", "quiche", "cookie", "privacy", "copyright",
     "sign in", "hours of operation", "accessibility", "allergen", "sodexo",
-    "my way", "nutrition", "javascript", "campus dining",
+    "my way", "nutrition", "javascript", "campus dining", "menu",
+    "university of alabama", "conference training center", "charger union",
+    "charger village",
 )
 
 HEADERS = {
@@ -49,7 +51,7 @@ for location, url in SODEXO_PAGES.items():
     try:
         status, html = fetch_text(url)
         candidates = re.findall(
-            r'"(?:formalName|menuItemName|displayName|title|name)"\s*:\s*"([^"\\]{4,80})"',
+            r'"(?:formalName|menuItemName)"\s*:\s*"([^"\\]{4,80})"',
             html,
         )
         for raw in candidates:

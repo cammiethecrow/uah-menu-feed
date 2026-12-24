@@ -1,57 +1,30 @@
 {
-  "updated_at": "2026-12-24T18:37:05.430773+00:00",
-  "locations_checked": [
-    "Charger Caf\u00e9",
-    "The Den",
-    "Mein Bowl",
-    "Dunkin' Donuts",
-    "Burrito Bowl",
-    "Chick-fil-A",
-    "Papa John's",
-    "Blue's Brews",
-    "Charger Brew",
-    "Beast Mode Food Truck"
-  ],
+  "updated_at": "2026-12-24T18:40:57.730513+00:00",
+  "source": "fallback",
   "items": [
     {
-      "location": "Charger Caf\u00e9",
-      "item": "Grilled chicken breast with steamed broccoli and side salad (skip egg items)"
-    },
-    {
       "location": "The Den",
-      "item": "Grilled chicken breast side with steamed broccoli or seasonal veggies"
-    },
-    {
-      "location": "Mein Bowl",
-      "item": "Grilled chicken bowl with seasonal vegetables and light sauce (skip fried rice)"
-    },
-    {
-      "location": "Dunkin' Donuts",
-      "item": "Unsweetened iced coffee or tea paired with a dorm protein staple (skip egg sandwiches)"
+      "item": "Cheeseburger (no egg, light sauce or Thousand Island on the side), small fries, and diet soda"
     },
     {
       "location": "Burrito Bowl",
-      "item": "Grilled chicken bowl with black beans, fajita veggies, lettuce, and salsa"
+      "item": "Seasoned beef or chicken bowl with cheese, black beans, salsa, and crunchy lettuce"
+    },
+    {
+      "location": "Charger Café",
+      "item": "Burger patty with melted cheese plus crisp cucumbers and Thousand Island dressing"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Savory teriyaki or bourbon chicken over half rice (skip egg fried rice)"
     },
     {
       "location": "Chick-fil-A",
-      "item": "Grilled nuggets or Market Salad with grilled chicken (skip egg)"
+      "item": "Spicy or regular chicken sandwich (or nuggets) with diet soda"
     },
     {
       "location": "Papa John's",
-      "item": "Grilled chicken poppers or side salad with grilled chicken"
-    },
-    {
-      "location": "Blue's Brews",
-      "item": "Simply to Go chicken wrap or edamame/veggie sushi box (check label for egg)"
-    },
-    {
-      "location": "Charger Brew",
-      "item": "Simply to Go protein box or chicken salad cup (verify egg-free label)"
-    },
-    {
-      "location": "Beast Mode Food Truck",
-      "item": "Unbreaded grilled protein or veggie side from daily board (verify egg-free)"
+      "item": "Pepperoni or cheese slice paired with chicken poppers"
     }
   ]
 }

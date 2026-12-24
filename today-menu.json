@@ -1,30 +1,34 @@
 {
-  "updated_at": "2026-12-24T18:40:57.730513+00:00",
-  "source": "fallback",
+  "updated_at": "2026-12-24T18:43:21.214824+00:00",
+  "source": "live",
+  "debug": {
+    "Charger Café": "HTTP 200, matched 4",
+    "The Den": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Mein Bowl": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Burrito Bowl": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Chick-fil-A": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Papa John's": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Dunkin'": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Blue's Brews": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Charger Brew": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)",
+    "Beast Mode Food Truck": "error: URLError (<urlopen error [Errno -5] No address associated with hostname>)"
+  },
   "items": [
     {
-      "location": "The Den",
-      "item": "Cheeseburger (no egg, light sauce or Thousand Island on the side), small fries, and diet soda"
-    },
-    {
-      "location": "Burrito Bowl",
-      "item": "Seasoned beef or chicken bowl with cheese, black beans, salsa, and crunchy lettuce"
+      "location": "Charger Café",
+      "item": "University of Alabama in Huntsville"
     },
     {
       "location": "Charger Café",
-      "item": "Burger patty with melted cheese plus crisp cucumbers and Thousand Island dressing"
+      "item": "Charger Café"
     },
     {
-      "location": "Mein Bowl",
-      "item": "Savory teriyaki or bourbon chicken over half rice (skip egg fried rice)"
+      "location": "Charger Café",
+      "item": "Charger Café Menu"
     },
     {
-      "location": "Chick-fil-A",
-      "item": "Spicy or regular chicken sandwich (or nuggets) with diet soda"
-    },
-    {
-      "location": "Papa John's",
-      "item": "Pepperoni or cheese slice paired with chicken poppers"
+      "location": "Charger Café",
+      "item": "Conference Training Center"
     }
   ]
 }

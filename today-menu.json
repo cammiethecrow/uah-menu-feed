@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24T19:29:52.940993+00:00",
+  "updated_at": "2026-12-24T19:36:21.616394+00:00",
   "debug": {
-    "The Den": "pdf_error: URLError",
-    "Mein Bowl": "pdf_error: URLError",
-    "Charger Café": "link_error: URLError",
+    "The Den": "pdf_rows=25",
+    "Mein Bowl": "pdf_rows=25",
+    "Charger Café": "link_error: HTTPError",
     "Burrito Bowl": "curated_menu",
     "Chick-fil-A": "curated_menu",
     "Dunkin' Donuts": "curated_menu",
@@ -15,19 +15,203 @@
   "items": [
     {
       "location": "The Den",
-      "item": "Cheeseburger (no egg, Thousand Island on the side), small fries, and diet soda"
+      "item": "Chipotle Breakfast Burrito 16 oz 1100 77 690 1 27 575 2110 57 3 43 5 (add sauce choice) 6 pc 270 17 150 0 — 7 cal, 30g carbs, 1440g protein, 23g fat, 9mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "French Toast Slices 2 530 29 260 0 8 340 870 51 1 18 11 with Honey Mustard 3 pc 590 39 350 0 — 5 cal, 75g carbs, 1700g protein, 35g fat, 28mg sodium, 7g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "with Honey Mustard 5 pc 860 55 500 0 — 7 cal, 115g carbs, 2700g protein, 50g fat, 46mg sodium, 7g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Hearty 9-Grain Banana Pancakes 2 480 12 110 0 4.5 40 880 83 7 11 30 French Fries 4 oz X 340 18 170 0 — 3.5 cal, 0g carbs, 200g protein, 40g fat, 4mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Hearty 9-Grain Pancakes 2 410 11 100 0 4 40 880 68 5 10 21 Mozzarella Sticks with Red Sauce 5 pc 370 15 130 0 — 8 cal, 45g carbs, 1730g protein, 41g fat, 20mg sodium, 5g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Original Grand Slam® 17 oz 1050 52 460 0 17 590 2450 109 3 36 42 Mozzarella Sticks with Red Sauce 8 pc 580 23 200 0.5 — 13 cal, 75g carbs, 2650g protein, 63g fat, 32mg sodium, 7g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Pancakes 3 stack 650 14 130 0 5 90 2070 115 3 15 30 Onion Rings with Creamy BBQ Sauce 6 oz 620 47 430 0 — 8 cal, 15g carbs, 1030g protein, 44g fat, 5mg sodium, 14g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Slam Melt 9 oz 650 41 370 0.5 14 310 1800 37 1 31 8 Potato Rounds 6 pc X 250 17 150 0 — 2.5 cal, 0g carbs, 540g protein, 24g fat, 2mg sodium, 1g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "BURGERS Sweet Potato Fries 4 oz X 360 16 140 0 — 2.5 cal, 0g carbs, 380g protein, 51g fat, 3mg sodium, 19g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Bacon Cheeseburger Balsamic Vinaigrette, Low-Fat 1.5 oz X 60 2 20 0 — 0 cal, 0g carbs, 250g protein, 11g fat, 0mg sodium, 11g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 11 oz 620 34 310 1.5 — 14 cal, 130g carbs, 990g protein, 38g fat, 40mg sodium, 8g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Beyond Burger 12 oz 760 51 450 0 14 30 1520 48 7 32 7 BBQ Sauce 1.5 oz X 110 0 0 0 — 0 cal, 0g carbs, 470g protein, 30g fat, 0mg sodium, 28g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Breakfast Scramble Burger 13 oz 1120 80 720 2 26 400 1840 47 2 51 7 Buffalo Sauce 1.5 oz X 110 12 110 0 — 2 cal, 0g carbs, 1010g protein, 1g fat, 0mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Chipotle Bacon Cheeseburger 12 oz 1240 83 750 2 26 165 1650 77 4 47 26 Chipotle Sauce 1.5 oz X 240 27 240 0 — 4.5 cal, 15g carbs, 190g protein, 3g fat, 0mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Den Burger (add cheese choice) 10 oz 520 26 230 1.5 11 110 640 37 2 33 7 Creamy BBQ Sauce 1.5 oz X 220 21 190 0 — 3.5 cal, 15g carbs, 310g protein, 9g fat, 0mg sodium, 8g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Double Den Burger Go Green (add diced avocado) 1 oz X 60 5 50 0 — 1 cal, 0g carbs, 0g protein, 3g fat, 1mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 11 oz 630 34 300 2 15 145 660 37 2 42 7 Honey Mustard Sauce 1.5 oz X 190 15 140 0 — 2.5 cal, 15g carbs, 200g protein, 12g fat, 1mg sodium, 7g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Lil’ Den Burger Ranch Dressing 1.5 oz X 200 21 190 0 — 4 cal, 10g carbs, 290g protein, 1g fat, 0mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "(add cheese choice) 8 oz 410 18 160 1 — 8 cal, 70g carbs, 560g protein, 37g fat, 24mg sodium, 7g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Moons Over My Hammy® Burger 17 oz 1140 73 650 2 29 750 2100 54 2 67 11 Pancake Syrup 1.5 oz X 110 0 0 0 — 0 cal, 0g carbs, 40g protein, 29g fat, 0mg sodium, 21g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "American Cheese 1 sl X 80 7 60 0 4 20 390 1 0 4 1 Pig Out (2 slices of bacon) 2 sl X 100 8 70 0 — 2 cal, 20g carbs, 350g protein, 1g fat, 7mg sodium, 1g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Pepper Jack Cheese 1 sl X 80 6 60 0 4 20 140 0 0 5 0 Salsa 1.5 oz X 10 0 0 0 — 0 cal, 0g carbs, 160g protein, 2g fat, 1mg sodium, 1g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Swiss Cheese 1 sl X 80 6 60 0 4 20 45 0 0 6 0 Sour Cream 1 oz X 45 4 40 0 — 2 cal, 15g carbs, 5g protein, 1g fat, 1mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "ROLLED, PRESSED & MORE Wrapped Up (lettuce wrap) 2 oz X 5 0 0 0 — 0 cal, 0g carbs, 15g protein, 1g fat, 1mg sodium, 0g fiber"
+    },
+    {
+      "location": "The Den",
+      "item": "Cali Chicken Sandwich 14 oz 770 45 400 0 8 80 1250 53 8 43 10 Cake Batter Milk Shake 16 fl oz 1150 57 510 0 — 40 cal, 180g carbs, 920g protein, 151g fat, 14mg sodium, 125g fiber"
     },
     {
       "location": "Mein Bowl",
-      "item": "Beef and Broccoli (8 oz) — 360 cal, 18g carbs, 25g protein, 21g fat, 1750mg sodium, 2g fiber"
+      "item": "5 Spice Sauce 1 oz Ladle — 30 cal, 8g carbs, 0g protein, 0g fat, 270mg sodium, 0g fiber"
     },
     {
       "location": "Mein Bowl",
-      "item": "Black Pepper Beef (8 oz) — 360 cal, 20g carbs, 24g protein, 20g fat, 1860mg sodium, 2g fiber"
+      "item": "5 Spice Teriyaki Chicken 4 oz — 120 cal, 4g carbs, 17g protein, 4g fat, 150mg sodium, 0g fiber"
     },
     {
       "location": "Mein Bowl",
-      "item": "5 Spice Teriyaki Chicken Salad Bowl (1 Bowl) — 350 cal, 36g carbs, 23g protein, 14g fat, 1090mg sodium, 8g fiber"
+      "item": "5 Spice Teriyaki Chicken Brown Rice Bowl 1 Bowl — 560 cal, 91g carbs, 26g protein, 10g fat, 710mg sodium, 5g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "5 Spice Teriyaki Chicken Salad Bowl 1 Bowl — 350 cal, 36g carbs, 23g protein, 14g fat, 1090mg sodium, 8g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Asian Greens 4 oz — 70 cal, 6g carbs, 2g protein, 5g fat, 450mg sodium, 2g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Beef and Broccoli 8 oz — 360 cal, 18g carbs, 25g protein, 21g fat, 1750mg sodium, 2g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Black Pepper Beef 8 oz — 360 cal, 20g carbs, 24g protein, 20g fat, 1860mg sodium, 2g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Broccoli with Almonds 4 oz — 120 cal, 12g carbs, 4g protein, 7g fat, 690mg sodium, 3g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Brown Rice 1 Cup — 340 cal, 70g carbs, 7g protein, 3g fat, 10mg sodium, 3g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Brown Sauce for Mein Bowl 1 oz Ladle — 70 cal, 17g carbs, 2g protein, 0g fat, 960mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Caramelized Ginger Chicken 8 oz — 320 cal, 37g carbs, 23g protein, 8g fat, 840mg sodium, 1g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Caramelized Ginger Sauce 1 oz Ladle — 40 cal, 11g carbs, 1g protein, 0g fat, 280mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Chicken Pot Stickers 2 Pot Stickers — 260 cal, 13g carbs, 6g protein, 21g fat, 270mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Chili Lime Sauce 1 oz Ladle — 40 cal, 9g carbs, 1g protein, 0g fat, 860mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Crispy Shrimp 3 oz — 110 cal, 12g carbs, 15g protein, 1g fat, 360mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Cucumber Salad 1 oz — 10 cal, 2g carbs, 0g protein, 0g fat, 20mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Customer's Choice Sauces (Mein Bowl) 1 Portion — 10 cal, 2g carbs, 1g protein, 0g fat, 980mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Five Spice Teriyaki Chicken Rice Bowl 1 Bowl — 570 cal, 98g carbs, 26g protein, 8g fat, 710mg sodium, 4g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Fried Shallots 1/4 oz — 5 cal, 1g carbs, 0g protein, 0g fat, 0mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Gai Lan (Broccoli) with Mushroom 4 oz — 130 cal, 14g carbs, 3g protein, 8g fat, 490mg sodium, 2g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Garlic Green Beans 4 oz — 110 cal, 13g carbs, 3g protein, 6g fat, 660mg sodium, 3g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "General Tso Chicken 8 oz — 400 cal, 38g carbs, 16g protein, 22g fat, 1340mg sodium, 3g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Ginger Onion Mix 1 oz Ladle — 10 cal, 3g carbs, 0g protein, 0g fat, 1mg sodium, 0g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Ginger Pork 4 oz — 210 cal, 19g carbs, 13g protein, 10g fat, 460mg sodium, 1g fiber"
+    },
+    {
+      "location": "Mein Bowl",
+      "item": "Ginger Snow Peas and Mushrooms 4 oz — 130 cal, 13g carbs, 4g protein, 8g fat, 810mg sodium, 2g fiber"
     },
     {
       "location": "Charger Café",
@@ -55,19 +239,19 @@
     },
     {
       "location": "Dunkin' Donuts",
-      "item": "Unsweetened iced coffee or cold brew with flavor swirl (skip egg sandwiches)"
+      "item": "Iced Caramel Swirl Latte (extra caramel drizzle, half swirl pumps + sugar-free vanilla if you want less spike, milk base for protein)"
     },
     {
       "location": "Dunkin' Donuts",
-      "item": "Iced green or black tea paired with a dorm protein staple"
+      "item": "Frozen or Iced Butter Pecan / Caramel Craze-style coffee with caramel drizzle (pair with a savory protein bite)"
     },
     {
       "location": "Charger Brew",
-      "item": "Starbucks Iced Shaken Espresso or Cold Brew (light syrup, skip egg bites)"
+      "item": "Starbucks Iced Caramel Macchiato upside down (extra caramel drizzle, 2 pumps caramel + 2 pumps toffee nut or vanilla, 2% milk)"
     },
     {
       "location": "Charger Brew",
-      "item": "Starbucks Turkey & Provolone or Tomato & Mozzarella on Focaccia (verify egg-free label)"
+      "item": "Starbucks Iced White Mocha with caramel drizzle and light ice (rich dessert-style, pair with savory protein)"
     },
     {
       "location": "Papa John's",
